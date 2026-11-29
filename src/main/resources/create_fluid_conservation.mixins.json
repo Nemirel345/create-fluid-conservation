@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.nemirel345.fluidconservation.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "create.BoilerDataMixin",
+    "create.FluidTankBlockEntityMixin",
+    "create.WhistleBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

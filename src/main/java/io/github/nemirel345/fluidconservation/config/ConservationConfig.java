@@ -1,0 +1,64 @@
+package io.github.nemirel345.fluidconservation.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public final class ConservationConfig {
+
+    public static final ModConfigSpec SPEC;
+
+    public static final ModConfigSpec.BooleanValue
+            FINITE_WATER_RESERVOIR;
+
+    public static final ModConfigSpec.IntValue
+            WATER_CONSUMPTION;
+
+    public static final ModConfigSpec.IntValue
+            WHISTLE_WATER_CONSUMPTION;
+
+    static {
+        ModConfigSpec.Builder builder =
+                new ModConfigSpec.Builder();
+
+        builder.push("boiler");
+
+        FINITE_WATER_RESERVOIR = builder
+                .comment(
+                        "Whether boilers retain and consume stored water.",
+                        "When disabled, boilers use Create's original",
+                        "throughput-based water supply mechanics."
+                )
+                .define("finiteWaterReservoir", true);
+
+        WATER_CONSUMPTION = builder
+                .comment(
+                        "Water required per tick per active boiler level, in mB.",
+                        "Applies to both finite and throughput-based boilers.",
+                        "Create's original water requirement is 10."
+                )
+                .defineInRange(
+                        "waterConsumption",
+                        10,
+                        1,
+                        Integer.MAX_VALUE
+                );
+
+        WHISTLE_WATER_CONSUMPTION = builder
+                .comment(
+                        "Water consumed per tick by each blowing steam whistle.",
+                        "Only applies when finiteWaterReservoir is enabled.",
+                        "Set to 0 to preserve original Create whistle behaviour."
+                )
+                .defineInRange(
+                        "whistleWaterConsumption",
+                        1,
+                        0,
+                        Integer.MAX_VALUE
+                );
+
+        builder.pop();
+
+        SPEC = builder.build();
+    }
+
+    private ConservationConfig() {}
+}
