@@ -9,6 +9,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue
             SHOW_BOILER_RESERVOIR;
 
+    public static final ModConfigSpec.BooleanValue
+            SHOW_BOILER_CONSUMPTION;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -21,6 +24,13 @@ public final class ClientConfig {
                                 + "the boiler information when wearing goggles."
                 )
                 .define("showBoilerReservoir", true);
+
+        SHOW_BOILER_CONSUMPTION = builder
+                .comment(
+                        "Show the current water consumption beneath "
+                                + "the boiler information when wearing goggles."
+                )
+                .define("showBoilerConsumption", true);
 
         builder.pop();
 

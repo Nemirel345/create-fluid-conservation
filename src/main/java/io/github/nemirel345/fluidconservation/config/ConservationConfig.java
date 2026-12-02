@@ -9,8 +9,11 @@ public final class ConservationConfig {
     public static final ModConfigSpec.BooleanValue
             FINITE_WATER_RESERVOIR;
 
+    public static final ModConfigSpec.EnumValue<SteamConsumptionMode>
+            STEAM_CONSUMPTION_MODE;
+
     public static final ModConfigSpec.IntValue
-            WATER_CONSUMPTION;
+            ENGINE_WATER_CONSUMPTION;
 
     public static final ModConfigSpec.IntValue
             WHISTLE_WATER_CONSUMPTION;
@@ -29,14 +32,23 @@ public final class ConservationConfig {
                 )
                 .define("finiteWaterReservoir", true);
 
-        WATER_CONSUMPTION = builder
+        STEAM_CONSUMPTION_MODE = builder
+                .comment(
+                        "Determines how boiler water consumption is calculated.",
+                        "LEVEL: Consumption is based on the boiler's operating level.",
+                        "COUNT: Consumption is limited by the number of attached steam consumers.",
+                        "DEMAND: Consumption is limited by the effective demand of attached steam consumers, allowing throttling."
+                )
+                .defineEnum("steamConsumptionMode", SteamConsumptionMode.DEMAND);
+
+        ENGINE_WATER_CONSUMPTION = builder
                 .comment(
                         "Water required per tick per active boiler level, in mB.",
                         "Applies to both finite and throughput-based boilers.",
                         "Create's original water requirement is 10."
                 )
                 .defineInRange(
-                        "waterConsumption",
+                        "engineWaterConsumption",
                         10,
                         1,
                         Integer.MAX_VALUE

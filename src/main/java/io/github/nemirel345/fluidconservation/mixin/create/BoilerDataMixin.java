@@ -27,7 +27,7 @@ public abstract class BoilerDataMixin {
             constant = @Constant(intValue = 10)
     )
     private int fluidconservation$waterConsumption(int original) {
-        return ConservationConfig.WATER_CONSUMPTION.get();
+        return ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
     }
 
     @ModifyConstant(
@@ -35,7 +35,7 @@ public abstract class BoilerDataMixin {
             constant = @Constant(doubleValue = 10.0)
     )
     private double fluidconservation$waterConsumptionTooltip(double original) {
-        return ConservationConfig.WATER_CONSUMPTION.get();
+        return ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
     }
 
     @ModifyConstant(
@@ -43,7 +43,7 @@ public abstract class BoilerDataMixin {
             constant = @Constant(floatValue = 200.0F)
     )
     private float fluidconservation$creativeWaterSupply(float original) {
-        return 20.0F * ConservationConfig.WATER_CONSUMPTION.get();
+        return 20.0F * ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
     }
 
 

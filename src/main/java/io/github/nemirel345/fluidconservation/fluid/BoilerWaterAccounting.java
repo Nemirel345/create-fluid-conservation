@@ -3,6 +3,7 @@ package io.github.nemirel345.fluidconservation.fluid;
 
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import io.github.nemirel345.fluidconservation.config.ConservationConfig;
+
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -24,6 +25,34 @@ public final class BoilerWaterAccounting {
                 : 0;
     }
 
+    public static int getWaterConsumption(int operatingLevel, int attachedEngines) {
+        if (attachedEngines == 0) {
+            return 0;
+        }
+
+        double consumptionLevel = switch (ConservationConfig.STEAM_CONSUMPTION_MODE.get()) {
+            case LEVEL -> operatingLevel;
+            case COUNT -> Math.min(operatingLevel, attachedEngines);
+            case DEMAND -> Math.min(operatingLevel, attachedEngines); // Temporary
+        };
+
+        int rate = ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
+        return (int) Math.ceil(consumptionLevel * rate);
+    }
+
+    public static int getOperatingLevel(
+            int sizeLevel,
+            int waterLevel,
+            int activeHeat,
+            boolean passiveHeat
+    )
+    {
+        return Math.min(
+                passiveHeat ? 1 : activeHeat,
+                Math.min(waterLevel, sizeLevel)
+        );
+    }
+
     public static float tick(
             FluidTank reservoir,
             int sizeLevel,
@@ -33,7 +62,7 @@ public final class BoilerWaterAccounting {
             int previousWaterLevel
     ) {
         int availableWater = getAvailableWater(reservoir);
-        int rate = ConservationConfig.WATER_CONSUMPTION.get();
+        int rate = ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
 
 
         // Asymmetric hysteresis prevents brief interruptions in feedwater supply from destabilizing the boiler.
@@ -55,16 +84,18 @@ public final class BoilerWaterAccounting {
                 availableWater / rate
         );
 
-        int heatLevel = passiveHeat ? 1 : activeHeat;
-
-        int operatingLevel = Math.min(
-                heatLevel,
-                Math.min(waterLevel, sizeLevel)
+        int operatingLevel = getOperatingLevel(
+                sizeLevel,
+                waterLevel,
+                activeHeat,
+                passiveHeat
         );
 
-        if (attachedEngines > 0 && operatingLevel > 0) {
+        int consumption = getWaterConsumption(operatingLevel, attachedEngines);
+
+        if (consumption > 0) {
             reservoir.drain(
-                    operatingLevel * rate,
+                    consumption,
                     FluidAction.EXECUTE
             );
         }
