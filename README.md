@@ -78,8 +78,8 @@ Disabling finite reservoirs restores Create's original throughput-based boiler m
 ## Requirements
 
 - Minecraft 1.21.1
-- NeoForge
-- Create 6.0.10
+- NeoForge 21.1.125 and higher
+- Create 6.0.x
 
 Install on both the client and server for multiplayer.
 
@@ -87,8 +87,25 @@ No additional fluid physics mods are required.
 
 ## License
 
-Create: Fluid Conservation is licensed under the MIT License.
+The source code of Create: Fluid Conservation is licensed under the
+[MIT License](LICENSE).
 
-See [LICENSE](LICENSE) for details.
+Third-party artwork remains subject to its respective rights and licenses.
 
-The original NeoForge MDK template is separately licensed under the MIT License. See [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
+<details>
+<summary>Artwork Credits</summary>
+
+- *Portrait of Antoine Laurent Lavoisier and His Wife*, by Jacques-Louis David (1788), sourced from the [Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436106) (public domain).
+- Create wrench and addon logo background, sourced from the [Create Addon Mods wiki page](https://create.fandom.com/wiki/Create_Addon_Mods).
+
+Logo composition by Nemirel345.
+
+</details>
+
+<details>
+<summary>Template License</summary>
+
+The original NeoForge MDK template is separately licensed under the MIT License.
+See [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
+
+</details>

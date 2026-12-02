@@ -35,8 +35,9 @@ public final class BoilerWaterAccounting {
         int availableWater = getAvailableWater(reservoir);
         int rate = ConservationConfig.WATER_CONSUMPTION.get();
 
-        // Hysteresis:
-        // capped at half a bucket in either direction.
+
+        // Asymmetric hysteresis prevents brief interruptions in feedwater supply from destabilizing the boiler.
+        // Increase at full bucket thresholds, with a 1.5-bucket downward tolerance, subject to available water.
         int lowerLevel = availableWater / 1000;
         int upperLevel = (int) Math.ceilDiv(
                 availableWater + 500L, 1000
