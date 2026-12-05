@@ -57,20 +57,10 @@ public abstract class BoilerDataMixin {
     @Unique
     private boolean fluidconservation$wasFinite;
 
-    @Shadow public boolean passiveHeat;
-    @Shadow public int activeHeat;
-    @Shadow public int attachedEngines;
-
-    @Shadow
-    public abstract int getMaxHeatLevelForBoilerSize(int boilerSize);
-
     @Shadow
     private int getActualHeat(int boilerSize) {
         throw new AssertionError();
     }
-
-    @Shadow
-    public abstract int getMaxHeatLevelForWaterSupply();
 
 
     @Inject(

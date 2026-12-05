@@ -46,7 +46,7 @@ Once a level is reached, the boiler can continue operating at that level until i
 
 The boiler must always have enough water to sustain its current tick of operation.
 
-By default, boilers consume 10 mB of water per tick per operating level when powering steam engines. Steam whistles independently consume 1 mB per tick while blowing.
+By default, boilers consume 10 mB of water per tick per operating level, limited by the number of attached steam engines. Steam whistles independently consume 1 mB per tick while blowing.
 
 This creates a naturally self-regulating system:
 
@@ -64,7 +64,8 @@ Water delivery is no longer simply a prerequisite for generating power. It is a 
 | Option | Default | Description |
 |---|---|---|
 | `finiteWaterReservoir` | `true` | Enables physical boiler reservoirs and finite water consumption. |
-| `waterConsumption` | `10` | Water consumption in mB/t per operating boiler level. |
+| `engineWaterConsumption` | `10` | Water consumption in mB/t per operating level, subject to the consumption mode. |
+| `steamConsumptionMode` | `COUNT` | `LEVEL` consumes water according to the operating boiler level. `COUNT` limits consumption to the number of attached steam engines. |
 | `whistleWaterConsumption` | `1` | Water consumption in mB/t per active steam whistle. Set to zero to disable whistle consumption. |
 
 Disabling finite reservoirs restores Create's original throughput-based boiler mechanics while retaining the configurable water requirement.
@@ -74,6 +75,8 @@ Disabling finite reservoirs restores Create's original throughput-based boiler m
 | Option | Default | Description |
 |---|---|---|
 | `showBoilerReservoir` | `true` | Displays boiler reservoir contents in engineer's goggles. |
+| `showBoilerConsumption` | `true` | Displays the boiler's current engine water consumption. |
+| `showExtractableCapacity` | `true` | Displays the currently extractable stress capacity of the attached steam engines. |
 
 ## Requirements
 

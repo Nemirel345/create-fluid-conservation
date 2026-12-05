@@ -55,7 +55,7 @@ public abstract class FluidTankBlockEntityMixin {
 
 
     @Shadow
-    public abstract void refreshCapability();
+    abstract void refreshCapability();
 
     @Unique
     private Boolean fluidconservation$lastReservoirMode = null;

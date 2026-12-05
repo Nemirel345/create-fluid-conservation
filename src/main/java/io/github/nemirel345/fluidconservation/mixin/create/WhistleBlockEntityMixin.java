@@ -2,7 +2,6 @@
 package io.github.nemirel345.fluidconservation.mixin.create;
 
 import com.simibubi.create.content.decoration.steamWhistle.WhistleBlockEntity;
-//import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 
@@ -50,9 +49,6 @@ public abstract class WhistleBlockEntityMixin {
                 || !(tank.boiler.passiveHeat
                 || tank.boiler.activeHeat > 0))
             return false;
-
-        /*if (tank instanceof CreativeFluidTankBlockEntity)
-            return true;*/
 
         int consumption =
                 ConservationConfig.WHISTLE_WATER_CONSUMPTION.get();
