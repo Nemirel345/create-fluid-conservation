@@ -110,16 +110,7 @@ public abstract class BoilerDataMixin {
             return;
 
         // Shared boiler water accounting.
-        float newSupply = BoilerWaterAccounting.tick(
-                controller.getTankInventory(),
-                getMaxHeatLevelForBoilerSize(
-                        controller.getTotalTankSize()
-                ),
-                activeHeat,
-                passiveHeat,
-                attachedEngines,
-                getMaxHeatLevelForWaterSupply()
-        );
+        float newSupply = BoilerWaterAccounting.tick(controller);
 
         boolean supplyChanged = waterSupply != newSupply;
         waterSupply = newSupply;

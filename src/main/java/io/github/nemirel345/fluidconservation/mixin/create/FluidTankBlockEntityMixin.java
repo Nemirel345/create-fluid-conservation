@@ -98,7 +98,7 @@ public abstract class FluidTankBlockEntityMixin {
             at = @At("RETURN"),
             cancellable = true
     )
-    private void fluidconservation$addReservoirTooltip(
+    private void fluidconservation$addBoilerTooltip(
             List<Component> tooltip,
             boolean isPlayerSneaking,
             CallbackInfoReturnable<Boolean> cir
@@ -121,50 +121,64 @@ public abstract class FluidTankBlockEntityMixin {
             return;
         }
 
-        boolean added = false;
+        boolean tooltipAdded = false;
+        boolean reservoirShown = false;
+
+        if (ClientConfig.SHOW_EXTRACTABLE_CAPACITY.get()) {
+
+            int extractableSU = BoilerWaterAccounting.getExtractableSU(controller);
+
+            if (extractableSU > 0) {
+                CreateLang.text("Extractable Stress Capacity:")
+                        .style(ChatFormatting.GRAY)
+                        .forGoggles(tooltip);
+                CreateLang.number(extractableSU)
+                        .translate("generic.unit.stress")
+                        .style(ChatFormatting.AQUA)
+                        .space()
+                        .add(
+                                CreateLang.text("max")
+                                .style(ChatFormatting.DARK_GRAY))
+                        .forGoggles(tooltip, 1);
+
+                tooltipAdded = true;
+            }
+
+        }
 
         if (ClientConfig.SHOW_BOILER_RESERVOIR.get()) {
 
-            added |= ((IHaveGoggleInformation) self)
+            reservoirShown = ((IHaveGoggleInformation) self)
                     .containedFluidTooltip(
                             tooltip,
                             isPlayerSneaking,
                             controller.getTankInventory()
                     );
-
+            tooltipAdded |= reservoirShown;
         }
 
+        if (ClientConfig.SHOW_BOILER_CONSUMPTION.get()
+                && controller.boiler.attachedEngines > 0) {
 
-        if (ClientConfig.SHOW_BOILER_CONSUMPTION.get()) {
+            int consumption = BoilerWaterAccounting.getWaterConsumption(controller);
 
-            BoilerData boiler = controller.boiler;
-
-            int sizeLevel = boiler.getMaxHeatLevelForBoilerSize(controller.getTotalTankSize());
-            int waterLevel = boiler.getMaxHeatLevelForWaterSupply();
-
-            int operatingLevel = BoilerWaterAccounting.getOperatingLevel(
-                    sizeLevel,
-                    waterLevel,
-                    boiler.activeHeat,
-                    boiler.passiveHeat
-            );
-
-            int consumption = BoilerWaterAccounting.getWaterConsumption(
-                    operatingLevel,
-                    boiler.attachedEngines
-            );
-
-            CreateLang.text("Engine Water Consumption:")
+            CreateLang.text("Water Consumption:")
                     .style(ChatFormatting.GRAY)
-                    .forGoggles(tooltip);
-            CreateLang.text(consumption + "mB/t")
-                    .style(ChatFormatting.AQUA)
+                    .forGoggles(tooltip, reservoirShown ? 1 : 0);
+            CreateLang.number(consumption)
+                    .style(ChatFormatting.GOLD)
+                    .add(CreateLang.translate(
+                            "boiler.per_tick",
+                            CreateLang.translate("generic.unit.millibuckets")
+                                    .style(ChatFormatting.GOLD)
+                                    .component()
+                    ).style(ChatFormatting.DARK_GRAY))
                     .forGoggles(tooltip, 1);
 
-            added = true;
+            tooltipAdded = true;
         }
 
-        if (added) {
+        if (tooltipAdded) {
             cir.setReturnValue(true);
         }
     }

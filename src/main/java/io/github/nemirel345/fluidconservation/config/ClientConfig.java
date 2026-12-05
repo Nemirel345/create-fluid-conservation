@@ -12,6 +12,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue
             SHOW_BOILER_CONSUMPTION;
 
+    public static final ModConfigSpec.BooleanValue
+            SHOW_EXTRACTABLE_CAPACITY;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -31,6 +34,13 @@ public final class ClientConfig {
                                 + "the boiler information when wearing goggles."
                 )
                 .define("showBoilerConsumption", true);
+
+        SHOW_EXTRACTABLE_CAPACITY = builder
+                .comment(
+                        "Show the currently extractable Stress Units beneath "
+                            + "the boiler information when wearing goggles."
+                )
+                .define("showExtractableCapacity", true);
 
         builder.pop();
 
