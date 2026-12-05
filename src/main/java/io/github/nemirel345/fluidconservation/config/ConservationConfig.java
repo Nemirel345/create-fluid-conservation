@@ -36,10 +36,10 @@ public final class ConservationConfig {
                 .comment(
                         "Determines how boiler water consumption is calculated.",
                         "LEVEL: Consumption is based on the boiler's operating level.",
-                        "COUNT: Consumption is limited by the number of attached steam consumers.",
-                        "DEMAND: Consumption is limited by the effective demand of attached steam consumers, allowing throttling."
+                        "COUNT: Consumption is limited by the number of attached steam consumers."
+                        //,"DEMAND: Consumption is limited by the effective demand of attached steam consumers, allowing throttling."
                 )
-                .defineEnum("steamConsumptionMode", SteamConsumptionMode.DEMAND);
+                .defineEnum("steamConsumptionMode", SteamConsumptionMode.COUNT);
 
         ENGINE_WATER_CONSUMPTION = builder
                 .comment(

@@ -29,15 +29,17 @@ public final class BoilerWaterAccounting {
         if (attachedEngines == 0) {
             return 0;
         }
+        double rate = ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
 
-        double consumptionLevel = switch (ConservationConfig.STEAM_CONSUMPTION_MODE.get()) {
-            case LEVEL -> operatingLevel;
-            case COUNT -> Math.min(operatingLevel, attachedEngines);
-            case DEMAND -> Math.min(operatingLevel, attachedEngines); // Temporary
+        //double waterDemand = attachedEngines * rate;
+
+        double consumption = switch (ConservationConfig.STEAM_CONSUMPTION_MODE.get()) {
+            case LEVEL -> operatingLevel * rate;
+            case COUNT -> Math.min(operatingLevel, attachedEngines) * rate;
+            //case DEMAND -> Math.min(operatingLevel * rate, waterDemand); // Temporarily equivalent
         };
 
-        int rate = ConservationConfig.ENGINE_WATER_CONSUMPTION.get();
-        return (int) Math.ceil(consumptionLevel * rate);
+        return (int) Math.ceil(consumption);
     }
 
     public static int getOperatingLevel(
