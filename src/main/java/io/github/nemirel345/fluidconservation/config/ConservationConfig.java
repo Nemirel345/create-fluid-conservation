@@ -18,6 +18,9 @@ public final class ConservationConfig {
     public static final ModConfigSpec.IntValue
             WHISTLE_WATER_CONSUMPTION;
 
+    public static final ModConfigSpec.BooleanValue
+            MANUAL_FLUID_INTERACTION;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -66,6 +69,10 @@ public final class ConservationConfig {
                         0,
                         Integer.MAX_VALUE
                 );
+
+        MANUAL_FLUID_INTERACTION = builder
+                .comment("Allow manual fluid insertion and extraction on supported Create machinery.")
+                .define("manualFluidInteraction", true);
 
         builder.pop();
 

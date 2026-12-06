@@ -4,7 +4,6 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.utility.CreateLang;
-import com.simibubi.create.content.fluids.tank.BoilerData;
 
 import io.github.nemirel345.fluidconservation.config.ConservationConfig;
 import io.github.nemirel345.fluidconservation.config.ClientConfig;
