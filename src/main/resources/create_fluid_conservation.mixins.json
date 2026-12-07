@@ -8,6 +8,8 @@
     "create.FluidTankBlockEntityMixin",
     "create.FluidTankBlockMixin",
     "create.ItemDrainBlockMixin",
+    "create.SmartFluidTankBehaviourAccessor",
+    "create.SmartFluidTankInternalHandlerMixin",
     "create.WhistleBlockEntityMixin"
   ],
   "injectors": {

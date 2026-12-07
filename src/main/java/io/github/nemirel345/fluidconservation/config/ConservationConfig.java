@@ -21,6 +21,9 @@ public final class ConservationConfig {
     public static final ModConfigSpec.BooleanValue
             MANUAL_FLUID_INTERACTION;
 
+    public static final ModConfigSpec.BooleanValue
+            BIDIRECTIONAL_FLUID_TRANSFER;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -73,6 +76,10 @@ public final class ConservationConfig {
         MANUAL_FLUID_INTERACTION = builder
                 .comment("Allow manual fluid insertion and extraction on supported Create machinery.")
                 .define("manualFluidInteraction", true);
+
+        BIDIRECTIONAL_FLUID_TRANSFER = builder
+                .comment("Allow automated fluid insertion into item drains.")
+                .define("bidirectionalFluidTransfer", true);
 
         builder.pop();
 
