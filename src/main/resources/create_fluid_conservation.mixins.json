@@ -7,6 +7,7 @@
     "create.BoilerDataMixin",
     "create.FluidTankBlockEntityMixin",
     "create.FluidTankBlockMixin",
+    "create.ItemDrainBlockMixin",
     "create.WhistleBlockEntityMixin"
   ],
   "injectors": {
