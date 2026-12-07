@@ -10,6 +10,7 @@
     "create.ItemDrainBlockMixin",
     "create.SmartFluidTankBehaviourAccessor",
     "create.SmartFluidTankInternalHandlerMixin",
+    "create.SpoutBlockMixin",
     "create.WhistleBlockEntityMixin"
   ],
   "injectors": {
