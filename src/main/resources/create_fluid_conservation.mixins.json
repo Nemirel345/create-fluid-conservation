@@ -11,6 +11,8 @@
     "create.SmartFluidTankBehaviourAccessor",
     "create.SmartFluidTankInternalHandlerMixin",
     "create.SpoutBlockMixin",
+    "create.HosePulleyBlockMixin",
+    "create.HosePulleyBlockEntityMixin",
     "create.WhistleBlockEntityMixin"
   ],
   "injectors": {

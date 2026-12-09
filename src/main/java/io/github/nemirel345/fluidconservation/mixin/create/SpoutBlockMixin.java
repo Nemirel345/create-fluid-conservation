@@ -4,10 +4,9 @@ import io.github.nemirel345.fluidconservation.config.ConservationConfig;
 
 import com.simibubi.create.content.fluids.spout.SpoutBlock;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
-import com.simibubi.create.foundation.fluid.FluidHelper;
+import net.neoforged.neoforge.fluids.FluidUtil;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -43,19 +42,20 @@ public abstract class SpoutBlockMixin extends Block
     )
     {
         if (!(
-                ConservationConfig.SPEC.isLoaded()
-                        && ConservationConfig.MANUAL_FLUID_INTERACTION.get()
-                        && level.getBlockEntity(pos) instanceof SpoutBlockEntity be
-                        && hitResult.getDirection() != Direction.DOWN
+            ConservationConfig.SPEC.isLoaded()
+                && ConservationConfig.MANUAL_FLUID_INTERACTION.get()
+                && level.getBlockEntity(pos) instanceof SpoutBlockEntity
+                && FluidUtil.getFluidHandler(stack.copyWithCount(1)).isPresent()
+                && FluidUtil.getFluidHandler(level, pos, hitResult.getDirection()).isPresent()
         )) return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 
-        boolean success = FluidHelper.tryEmptyItemIntoBE(level, player, hand, stack, be);
+        if (level.isClientSide)
+            return ItemInteractionResult.SUCCESS;
 
-        if (!success)
-            success = FluidHelper.tryFillItemFromBE(level, player, hand, stack, be);
+        FluidUtil.interactWithFluidHandler(
+            player, hand, level, pos, hitResult.getDirection()
+        );
 
-        if (success) return ItemInteractionResult.SUCCESS;
-
-        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+        return ItemInteractionResult.CONSUME;
     }
 }

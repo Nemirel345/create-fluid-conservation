@@ -15,6 +15,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue
             SHOW_EXTRACTABLE_CAPACITY;
 
+    public static final ModConfigSpec.BooleanValue
+            SHOW_HOSE_PULLEY_BUFFER;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -41,6 +44,10 @@ public final class ClientConfig {
                             + "the boiler information when wearing goggles."
                 )
                 .define("showExtractableCapacity", true);
+
+        SHOW_HOSE_PULLEY_BUFFER = builder
+                .comment("Show the internal fluid buffer of hose pulleys when wearing goggles.")
+                .define("showHosePulleyBuffer", true);
 
         builder.pop();
 
