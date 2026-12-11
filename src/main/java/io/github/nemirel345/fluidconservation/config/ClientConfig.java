@@ -18,6 +18,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue
             SHOW_HOSE_PULLEY_BUFFER;
 
+    public static final ModConfigSpec.BooleanValue
+            SHOW_CONTRAPTION_FLUID_STORAGE;
+
     static {
         ModConfigSpec.Builder builder =
                 new ModConfigSpec.Builder();
@@ -48,6 +51,11 @@ public final class ClientConfig {
         SHOW_HOSE_PULLEY_BUFFER = builder
                 .comment("Show the internal fluid buffer of hose pulleys when wearing goggles.")
                 .define("showHosePulleyBuffer", true);
+
+        SHOW_CONTRAPTION_FLUID_STORAGE = builder
+            .comment("Show the fluid storage of contraptions connected to a "
+                            + "Portable Fluid Interface when wearing goggles.")
+            .define("showContraptionFluidStorage", true);
 
         builder.pop();
 

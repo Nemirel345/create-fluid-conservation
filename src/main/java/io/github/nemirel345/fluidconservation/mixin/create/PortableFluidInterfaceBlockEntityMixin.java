@@ -1,12 +1,13 @@
 package io.github.nemirel345.fluidconservation.mixin.create;
 
-import com.simibubi.create.content.contraptions.MountedStorageManager;
+import io.github.nemirel345.fluidconservation.config.ClientConfig;
 import io.github.nemirel345.fluidconservation.fluid.ContraptionFluidStorageView;
+import io.github.nemirel345.fluidconservation.fluid.ContraptionFluidTooltip;
 
 import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.actors.psi.PortableFluidInterfaceBlockEntity;
+import com.simibubi.create.content.contraptions.MountedStorageManager;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,10 +43,10 @@ public abstract class PortableFluidInterfaceBlockEntityMixin
         List<Component> tooltip,
         boolean isPlayerSneaking
     ) {
-        //if (!ClientConfig.SPEC.isLoaded()
-        //        || !ClientConfig.SHOW_HOSE_PULLEY_BUFFER.get()) {
-        //    return;
-        //} // Will add config later
+        if (!ClientConfig.SPEC.isLoaded()
+                || !ClientConfig.SHOW_CONTRAPTION_FLUID_STORAGE.get()) {
+            return false;
+        }
 
         PortableFluidInterfaceBlockEntity self =
             (PortableFluidInterfaceBlockEntity) (Object) this;
@@ -63,7 +64,7 @@ public abstract class PortableFluidInterfaceBlockEntityMixin
         MountedStorageManager storage = contraption.getStorage();
         if (storage == null) return false;
 
-        return containedFluidTooltip(
+        return ContraptionFluidTooltip.appendTooltip(
             tooltip,
             isPlayerSneaking,
             storage.getFluids()
