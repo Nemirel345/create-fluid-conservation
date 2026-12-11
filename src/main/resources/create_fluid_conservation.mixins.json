@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "create.BoilerDataMixin",
+    "create.CarriageContraptionMixin",
     "create.FluidTankBlockEntityMixin",
     "create.FluidTankBlockMixin",
     "create.HosePulleyBlockEntityMixin",
