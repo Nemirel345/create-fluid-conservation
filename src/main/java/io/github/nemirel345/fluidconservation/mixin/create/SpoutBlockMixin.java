@@ -1,10 +1,10 @@
 package io.github.nemirel345.fluidconservation.mixin.create;
 
 import io.github.nemirel345.fluidconservation.config.ConservationConfig;
+import io.github.nemirel345.fluidconservation.fluid.ManualFluidInteraction;
 
 import com.simibubi.create.content.fluids.spout.SpoutBlock;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
-import net.neoforged.neoforge.fluids.FluidUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -20,6 +20,8 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.spongepowered.asm.mixin.Mixin;
+
+import static net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
@@ -45,17 +47,12 @@ public abstract class SpoutBlockMixin extends Block
             ConservationConfig.SPEC.isLoaded()
                 && ConservationConfig.MANUAL_FLUID_INTERACTION.get()
                 && level.getBlockEntity(pos) instanceof SpoutBlockEntity
-                && FluidUtil.getFluidHandler(stack.copyWithCount(1)).isPresent()
-                && FluidUtil.getFluidHandler(level, pos, hitResult.getDirection()).isPresent()
         )) return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 
-        if (level.isClientSide)
-            return ItemInteractionResult.SUCCESS;
+        ItemInteractionResult result =
+            ManualFluidInteraction.interact(level, player, hand, pos, hitResult);
 
-        FluidUtil.interactWithFluidHandler(
-            player, hand, level, pos, hitResult.getDirection()
-        );
-
-        return ItemInteractionResult.CONSUME;
+        if (result == PASS_TO_DEFAULT_BLOCK_INTERACTION) return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+        return result;
     }
 }
